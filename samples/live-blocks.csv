@@ -3,10 +3,10 @@ cycle,event,slot,source,discard_before,already_pinned
 7,existing,R06,old-pair,0,yes
 7,existing,R07,old-pair,0,yes
 7,existing,R08,old-pair,0,yes
-7,existing,R09,earlier-clip,19,yes
+7,existing,R09,legacy-left-source,19,yes
 7,existing,R10,old-pair,0,yes
 7,existing,R04,alternate-piece,0,yes
-7,existing,R03,superseded-left,15,no
+7,existing,R03,superseded-left,15,conditional
 8,arrive,D1,dark-line1,0,yes
 10,arrive,D2,dark-line2,0,yes
 12,arrive,R1,right-bright,0,yes
@@ -15,3 +15,4 @@ cycle,event,slot,source,discard_before,already_pinned
 16,arrive,R3,right-bright,0,yes
 17,attempt-output,M6,both-origins,18,no
 19,take,M6,both-origins,19,no
+19,legacy-check,R09,legacy-P1,19,yes

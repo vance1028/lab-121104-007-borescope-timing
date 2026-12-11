@@ -1,0 +1,4 @@
+observation,orientation,disposition_R03,disposition_R09
+W6-only,right,retain-until-overlap-determined,retain-old-P1
+bright-proof-t15,right,duplicate-with-confirmed-new-coverage,only-old-left-proof
+alt-bright-proof,left,only-old-right-proof,duplicate-with-confirmed-new-coverage

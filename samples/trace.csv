@@ -7,5 +7,6 @@ arrival,event,id,material,side,lines,needs,deadline
 7,capture,D7,thread9,right,1-2,two-dark,11
 9,request,M6,thread9,right,1-3,scaled-figure,20
 17,attempt-issue,M6,thread9,right,1-3,scaled-figure,20
+18,legacy-claim,receipt-P1,thread9,left,1-2,physical-R09,19
 19,take,M6,thread9,right,1-3,scaled-figure,20
 20,repeat,M6,thread9,right,1-3,scaled-figure,20
