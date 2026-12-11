@@ -1,0 +1,11 @@
+arrival,event,id,material,side,lines,needs,deadline
+1,existing,P1,thread9,left,1-2,figure,16
+2,existing,P2,thread9,right,2-3,figure,17
+2,attempt-sign,F2,thread9,left,1,quick,5
+3,attempt-sign,C3,thread9,any,1-3,full-window,5
+6,orientation,W6,thread9,right,1-3,physical-plug,6
+7,capture,D7,thread9,right,1-2,two-dark,11
+9,request,M6,thread9,right,1-3,scaled-figure,20
+17,attempt-issue,M6,thread9,right,1-3,scaled-figure,20
+19,take,M6,thread9,right,1-3,scaled-figure,20
+20,repeat,M6,thread9,right,1-3,scaled-figure,20
