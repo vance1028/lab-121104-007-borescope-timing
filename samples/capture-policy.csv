@@ -1,0 +1,4 @@
+mode,choice_at,active_head,earliest_free,request,latest_after_free
+boundary,2,retain-dark,7,D7,11
+early,2,quick-scan,11,F2,5
+both,9,read-scaled,M6,20

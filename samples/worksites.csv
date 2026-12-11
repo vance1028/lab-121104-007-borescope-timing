@@ -1,8 +1,8 @@
 orientation,booking,compatible,available_from,available_until
-left,P1,K1+K2,3,17
+left,P1,K1+K2+K4,3,17
 left,P2,K1+K3,3,17
 right,P1,K1+K3,3,17
-right,P2,K1+K2,3,17
+right,P2,K1+K2+K4,3,17
 both,F2,K4,2,5
 both,C3,K2&K3,3,5
 right,D7,D1&D2,7,11
