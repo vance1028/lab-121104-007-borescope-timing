@@ -3,7 +3,7 @@ cycle,event,slot,source,discard_before,already_pinned
 7,existing,R06,old-pair,0,yes
 7,existing,R07,old-pair,0,yes
 7,existing,R08,old-pair,0,yes
-7,existing,R09,earlier-clip,12,no
+7,existing,R09,earlier-clip,19,yes
 7,existing,R10,old-pair,0,yes
 7,existing,R04,alternate-piece,0,yes
 7,existing,R03,superseded-left,15,no
