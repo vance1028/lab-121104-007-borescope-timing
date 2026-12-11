@@ -1,32 +1,25 @@
 `timescale 1ns/1ps
-module bench_source(input wire clk, cold, start, dark, read_pixel, plug_change,
-    input wire plug_direction, clip, output_take, output_offer, input wire [3:0] requested_line,
-    input wire [9:0] stimulus, output reg orient, output reg settled,
-    output reg data_valid, output reg [3:0] line_id, output reg [9:0] data,
-    output reg was_dark, output reg was_clip, output reg [3:0] exposure_age,
-    output reg record_valid);
-    reg [2:0] wall;
-    reg [3:0] active_line;
-    reg exposure_dark;
+module bench_source(
+    input wire clk, input wire reset, input wire [6:0] drive,
+    input wire [23:0] data,
+    output wire [7:0] flags, output wire [15:0] reading
+);
+
+    reg [3:0] line,phase;
+    reg [7:0] pixel;
+    reg was_dark;
+    assign flags={line,drive[3],was_dark,drive[1:0]};
+    assign reading={4'b0,phase,pixel};
     always @(posedge clk) begin
-        if(cold) begin
-            orient<=0; settled<=1; wall<=0; active_line<=0; exposure_dark<=0;
-            data_valid<=0; line_id<=0; data<=0; was_dark<=0; was_clip<=0; exposure_age<=0; record_valid<=0;
-        end else begin
-            if(plug_change) begin orient<=plug_direction; settled<=0; wall<=3; end
-            else if(wall>1) wall<=wall-1'b1;
-            else begin settled<=1; wall<=0; end
-            if(start) begin active_line<=requested_line; exposure_dark<=dark; exposure_age<=0; end
-            else if(exposure_age!=15) exposure_age<=exposure_age+1'b1;
-            data_valid<=read_pixel;
-            if(read_pixel) begin
-                line_id<=active_line;
-                data<=(exposure_dark ? stimulus>>2 : stimulus)+{6'b0,exposure_age};
-                was_dark<=exposure_dark;
-                was_clip<=clip;
-            end
-            if(output_offer) record_valid<=1;
-            else if(output_take) record_valid<=0;
+        if(reset) begin line<=0; phase<=0; pixel<=0; was_dark<=0; end
+        else begin
+            if(drive[0]) begin
+                phase<=0;
+                line<=data[11:8];
+                was_dark<=drive[1];
+            end else if(phase!=15) phase<=phase+1'b1;
+            if(drive[2]) pixel<=(was_dark ? data[7:0] >> 2 : data[7:0]) + {4'b0,phase};
         end
     end
+
 endmodule
