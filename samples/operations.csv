@@ -1,8 +1,0 @@
-case,cycle,event,ticket,side,range
-boundary,1,reserve,S1,both,1-3
-boundary,2,fast,F2,left,1-2
-boundary,3,clip,C3,unknown,2
-boundary,5,plug,P5,right,2-3
-boundary,6,request,M6,right,1-3
-boundary,7,dark,D7,right,2
-boundary,9,retry,M6,right,1-3
